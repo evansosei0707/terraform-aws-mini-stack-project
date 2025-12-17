@@ -1,18 +1,19 @@
 resource "aws_vpc" "this" {
   cidr_block = var.vpc_cidr
-  tags = { Name = "mini-vpc" }
+  tags = merge(var.tags, { Name = "mini-vpc" })
 }
 
 resource "aws_internet_gateway" "this" {
   vpc_id = aws_vpc.this.id
-  tags = { Name = "mini-igw" }
+  tags = merge(var.tags, { Name = "mini-igw" })
 }
 
 resource "aws_subnet" "this" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.subnet_cidr
   map_public_ip_on_launch = true
-  tags = { Name = "mini-subnet" }
+  availability_zone       = var.availability_zone
+  tags = merge(var.tags, { Name = "mini-subnet" })
 }
 
 resource "aws_route_table" "this" {
@@ -21,7 +22,7 @@ resource "aws_route_table" "this" {
     cidr_block = "0.0.0.0/0"
     gateway_id = aws_internet_gateway.this.id
   }
-  tags = { Name = "mini-public-rt" }
+  tags = merge(var.tags, { Name = "mini-public-rt" })
 }
 
 resource "aws_route_table_association" "this" {

@@ -1,1 +1,1 @@
-key_name = "terraform-keypair"
+key_name = "main-keypair"

@@ -1,7 +1,7 @@
 variable "instance_type" {
   description = "EC2 instance type"
   type        = string
-  default     = "t2.micro"
+  default     = "t3.micro"
 }
 
 variable "subnet_id" {
@@ -17,4 +17,15 @@ variable "sg_id" {
 variable "key_name" {
   description = "EC2 key pair name to use for the instance"
   type        = string
+}
+
+variable "availability_zone" {
+  type    = string
+  default = "us-east-1a"
+}
+
+variable "tags" {
+  description = "Tags to apply to the EC2 instance"
+  type        = map(string)
+  default     = {}
 }
